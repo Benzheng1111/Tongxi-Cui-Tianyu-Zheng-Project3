@@ -1,0 +1,78 @@
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import './Navbar.css';
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const isActive = (path) => {
+    return location.pathname === path;
+  };
+
+  return (
+    <nav className="navbar">
+      <div className="navbar-container">
+        <Link to="/" className="navbar-logo">
+          Sudoku
+        </Link>
+        <div className={`navbar-menu ${isOpen ? 'active' : ''}`}>
+          <Link 
+            to="/" 
+            className={`navbar-link ${isActive('/') ? 'active' : ''}`}
+            onClick={() => setIsOpen(false)}
+          >
+            Home
+          </Link>
+          <Link 
+            to="/games" 
+            className={`navbar-link ${isActive('/games') ? 'active' : ''}`}
+            onClick={() => setIsOpen(false)}
+          >
+            Games
+          </Link>
+          <Link 
+            to="/rules" 
+            className={`navbar-link ${isActive('/rules') ? 'active' : ''}`}
+            onClick={() => setIsOpen(false)}
+          >
+            Rules
+          </Link>
+          <Link 
+            to="/scores" 
+            className={`navbar-link ${isActive('/scores') ? 'active' : ''}`}
+            onClick={() => setIsOpen(false)}
+          >
+            High Scores
+          </Link>
+          <Link 
+            to="/login" 
+            className={`navbar-link ${isActive('/login') ? 'active' : ''}`}
+            onClick={() => setIsOpen(false)}
+          >
+            Login
+          </Link>
+          <Link 
+            to="/register" 
+            className={`navbar-link ${isActive('/register') ? 'active' : ''}`}
+            onClick={() => setIsOpen(false)}
+          >
+            Register
+          </Link>
+        </div>
+        <button className="navbar-toggle" onClick={toggleMenu} aria-label="Toggle menu">
+          <span className={`bar ${isOpen ? 'active' : ''}`}></span>
+          <span className={`bar ${isOpen ? 'active' : ''}`}></span>
+          <span className={`bar ${isOpen ? 'active' : ''}`}></span>
+        </button>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
+
