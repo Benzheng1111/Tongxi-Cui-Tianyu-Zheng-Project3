@@ -1,41 +1,55 @@
 import React, { useState } from 'react';
-import { useGame } from '../context/GameContext';
 import './SudokuCell.css';
 
-const SudokuCell = ({ row, col, value, isFixed, isSelected, isValid, boxRow, boxCol, isHint, onClick }) => {
-  const { updateCell, gameState } = useGame();
+const SudokuCell = ({ 
+  row, 
+  col, 
+  value, 
+  isFixed, 
+  isSelected, 
+  isValid, 
+  boxRow, 
+  boxCol, 
+  isHint, 
+  onClick,
+  updateCell,
+  size,
+  readonly = false
+}) => {
   const [isHovered, setIsHovered] = useState(false);
   
   let boxHeight, boxWidth;
-  if (gameState.size === 6) {
+  if (size === 6) {
     boxHeight = 2;
     boxWidth = 3;
   } else {
-    boxHeight = Math.sqrt(gameState.size);
-    boxWidth = Math.sqrt(gameState.size);
+    boxHeight = Math.sqrt(size);
+    boxWidth = Math.sqrt(size);
   }
   
   const isBoxTop = row % boxHeight === 0;
   const isBoxLeft = col % boxWidth === 0;
 
   const handleChange = (e) => {
+    if (readonly || isFixed) return;
     const input = e.target.value;
-    const maxDigit = String(gameState.size);
+    const maxDigit = String(size);
     const regex = new RegExp(`^[1-${maxDigit}]$`);
     if (input === '' || regex.test(input)) {
       const numValue = input === '' ? '' : parseInt(input);
-      if (numValue === '' || (numValue >= 1 && numValue <= gameState.size)) {
+      if (numValue === '' || (numValue >= 1 && numValue <= size)) {
         updateCell(row, col, numValue);
       }
     }
   };
 
   const handleKeyDown = (e) => {
+    if (readonly || isFixed) return;
     if (e.key === 'Backspace' || e.key === 'Delete') {
       updateCell(row, col, '');
-    } else if (e.key >= '1' && e.key <= String(gameState.size)) {
+    } else if (e.key >= '1' && e.key <= String(size)) {
       const numValue = parseInt(e.key);
-      if (numValue >= 1 && numValue <= gameState.size) {
+      if (numValue >= 1 && numValue <= size) {
         updateCell(row, col, numValue);
       }
     }
@@ -56,7 +70,7 @@ const SudokuCell = ({ row, col, value, isFixed, isSelected, isValid, boxRow, box
       className += ' incorrect';
     }
     
-    if (isHovered && !isFixed) {
+    if (isHovered && !isFixed && !readonly) {
       className += ' hovered';
     }
     
@@ -72,6 +86,10 @@ const SudokuCell = ({ row, col, value, isFixed, isSelected, isValid, boxRow, box
       className += ' hint';
     }
     
+    if (readonly) {
+      className += ' readonly';
+    }
+    
     return className;
   };
 
@@ -82,7 +100,7 @@ const SudokuCell = ({ row, col, value, isFixed, isSelected, isValid, boxRow, box
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {isFixed ? (
+      {isFixed || readonly ? (
         <div className="cell-value">{value || ''}</div>
       ) : (
         <input
@@ -92,7 +110,7 @@ const SudokuCell = ({ row, col, value, isFixed, isSelected, isValid, boxRow, box
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           maxLength={1}
-          readOnly={isFixed}
+          readOnly={isFixed || readonly}
         />
       )}
     </div>
@@ -100,4 +118,3 @@ const SudokuCell = ({ row, col, value, isFixed, isSelected, isValid, boxRow, box
 };
 
 export default SudokuCell;
-

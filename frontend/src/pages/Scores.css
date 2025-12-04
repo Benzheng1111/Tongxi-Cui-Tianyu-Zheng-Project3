@@ -27,7 +27,7 @@
 
 .scores-header {
   display: grid;
-  grid-template-columns: 80px 1fr 150px;
+  grid-template-columns: 80px 2fr 1fr 1fr;
   gap: 1rem;
   padding: 1rem;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -38,7 +38,7 @@
 
 .score-row {
   display: grid;
-  grid-template-columns: 80px 1fr 150px;
+  grid-template-columns: 80px 2fr 1fr 1fr;
   gap: 1rem;
   padding: 1rem;
   border-bottom: 1px solid #eee;
@@ -64,8 +64,38 @@
   color: #333;
 }
 
-.score-completed {
+.score-game {
+  color: #333;
+}
+
+.score-difficulty {
+  text-align: center;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.score-completions {
   text-align: right;
+  color: #667eea;
+  font-weight: 600;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+}
+
+.error {
+  color: #e74c3c;
+}
+
+.no-scores {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.1rem;
   color: #666;
 }
 
@@ -80,10 +110,10 @@
   
   .scores-header,
   .score-row {
-    grid-template-columns: 60px 1fr 100px;
+    grid-template-columns: 50px 2fr 1fr 1fr;
     gap: 0.5rem;
     padding: 0.75rem;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 }
 

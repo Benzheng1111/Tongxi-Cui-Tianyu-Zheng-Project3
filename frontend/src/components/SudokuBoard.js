@@ -1,11 +1,16 @@
 import React from 'react';
-import { useGame } from '../context/GameContext';
 import SudokuCell from './SudokuCell';
 import './SudokuBoard.css';
 
-const SudokuBoard = () => {
-  const { gameState, selectedCell, setSelectedCell, isCellValid, hintCell } = useGame();
-
+const SudokuBoard = ({ 
+  gameState, 
+  selectedCell, 
+  setSelectedCell, 
+  isCellValid, 
+  hintCell,
+  updateCell,
+  readonly = false
+}) => {
   if (!gameState) {
     return <div className="board-container">Loading...</div>;
   }
@@ -41,8 +46,11 @@ const SudokuBoard = () => {
               isHint={hintCell?.row === rowIndex && hintCell?.col === colIndex}
               boxRow={Math.floor(rowIndex / boxHeight)}
               boxCol={Math.floor(colIndex / boxWidth)}
+              size={gameState.size}
+              updateCell={updateCell}
+              readonly={readonly}
               onClick={() => {
-                if (!gameState.fixedCells[rowIndex][colIndex]) {
+                if (!gameState.fixedCells[rowIndex][colIndex] && !readonly) {
                   setSelectedCell({ row: rowIndex, col: colIndex });
                 }
               }}
@@ -55,4 +63,3 @@ const SudokuBoard = () => {
 };
 
 export default SudokuBoard;
-
