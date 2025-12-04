@@ -1,10 +1,7 @@
 import React from 'react';
-import { useGame } from '../context/GameContext';
 import './Timer.css';
 
-const Timer = () => {
-  const { timer } = useGame();
-
+const Timer = ({ timer }) => {
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
@@ -20,4 +17,3 @@ const Timer = () => {
 };
 
 export default Timer;
-
